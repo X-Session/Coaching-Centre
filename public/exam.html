@@ -18,6 +18,65 @@
             line-height: 1.6;
         }
 
+
+
+
+
+
+
+
+        nav {
+      position: relative;
+      top: 0;
+      width: 100%;
+      background: #004aad;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    nav h1 {
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         .header {
             background: linear-gradient(to right, #004aad, #0078d7);
             color: white;
@@ -205,7 +264,9 @@
             font-style: italic;
         }
 
+
         @media (max-width: 768px) {
+     
             .subjects-grid {
                 grid-template-columns: 1fr;
             }
@@ -226,8 +287,25 @@
     </style>
 </head>
 <body>
+
+
+    <nav>
+        <h1>Bright Minds</h1>
+        <div class="menu-toggle" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul id="menu">
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Notices</a></li>
+          <!-- <li><a href="#quizzes">Quizzes</a></li> -->
+          <!-- <li><a href="#courses">Courses</a></li> -->
+          <!-- <li><a href="#contact">Contact</a></li> -->
+        </ul>
+      </nav>
     <div class="header">
-        <a href="/" class="back-btn">← Back to Home</a>
+        <!-- <a href="/" class="back-btn">← Back to Home</a> -->
         <h1 id="examTitle">Loading...</h1>
         <p id="examDescription">Select a subject to start your quiz</p>
     </div>

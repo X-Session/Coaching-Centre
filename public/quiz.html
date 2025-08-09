@@ -1007,7 +1007,7 @@
             scoreItem.className = 'summary-item score-item';
             scoreItem.innerHTML = `
                 <span class="summary-label">Total Score:</span>
-                <span class="summary-value" style="color: ${totalScore >= 0 ? '#28a745' : '#dc3545'}; font-weight: bold;">${totalScore} / ${maxPossibleScore}</span>
+                <span class="summary-value" style="color: ${totalScore >= 0 ? '#28a745' : '#dc3545'}; font-weight: bold;">${totalScore.toFixed(2)}/ ${maxPossibleScore}</span>
             `;
             summaryContainer.appendChild(scoreItem);
             

@@ -1,11 +1,11 @@
 {
   "name": "Chemistry",
   "examName": "SSC CGL Tier 1",
-  "module": "Organic Chemistry",
+  "module": "Algebra",
   "numberOfQuestions": 2,
   "timeLimit": 1,
   "correctAnswerPoints": 1,
-  "wrongAnswerPoints": 0,
+  "wrongAnswerPoints": 0.33,
   "questions": [
     {
       "question": "What is the chemical symbol for gold?",

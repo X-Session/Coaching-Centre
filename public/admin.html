@@ -648,7 +648,7 @@
 
                     <div class="form-group">
                         <label for="wrongAnswerPoints">Points Deducted for Wrong Answer:</label>
-                        <input type="number" id="wrongAnswerPoints" name="wrongAnswerPoints" min="0" max="5" value="0" required>
+                        <input step="any" type="number" id="wrongAnswerPoints" name="wrongAnswerPoints" min="0" max="5" value="0" required>
                     </div>
 
                     <div class="form-group">
@@ -912,8 +912,9 @@
                 currentSubject = filename;
                 document.getElementById('numberOfQuestions').value = subject.numberOfQuestions;
                 document.getElementById('timeLimit').value = subject.timeLimit;
-                document.getElementById('correctAnswerPoints').value = subject.correctAnswerPoints || 1;
-                document.getElementById('wrongAnswerPoints').value = subject.wrongAnswerPoints || 0;
+                document.getElementById('correctAnswerPoints').value = subject.correctAnswerPoints ?? 1;
+document.getElementById('wrongAnswerPoints').value = subject.wrongAnswerPoints ?? 0;
+
                 
                 currentQuestions = subject.questions || [];
                 renderQuestions();
@@ -1007,8 +1008,8 @@
             const config = {
                 numberOfQuestions: parseInt(formData.get('numberOfQuestions')),
                 timeLimit: parseInt(formData.get('timeLimit')),
-                correctAnswerPoints: parseInt(formData.get('correctAnswerPoints')),
-                wrongAnswerPoints: parseInt(formData.get('wrongAnswerPoints')),
+                correctAnswerPoints: parseFloat(formData.get('correctAnswerPoints')),
+                wrongAnswerPoints: parseFloat(formData.get('wrongAnswerPoints')),
                 questions: currentQuestions.filter(q => q.question && q.question.trim() !== '')
             };
             
@@ -1175,8 +1176,8 @@
                 name: formData.get('subjectName'),
                 numberOfQuestions: parseInt(formData.get('numberOfQuestions')),
                 timeLimit: parseInt(formData.get('timeLimit')),
-                correctAnswerPoints: parseInt(formData.get('correctAnswerPoints')),
-                wrongAnswerPoints: parseInt(formData.get('wrongAnswerPoints')),
+                correctAnswerPoints: parseFloat(formData.get('correctAnswerPoints')),
+                wrongAnswerPoints: parseFloat(formData.get('wrongAnswerPoints')),
                 questions: []
             };
             
@@ -1765,8 +1766,8 @@
                 module: formData.get('module'),
                 numberOfQuestions: parseInt(formData.get('numberOfQuestions')),
                 timeLimit: parseInt(formData.get('timeLimit')),
-                correctAnswerPoints: parseInt(formData.get('correctAnswerPoints')),
-                wrongAnswerPoints: parseInt(formData.get('wrongAnswerPoints')),
+                correctAnswerPoints: parseFloat(formData.get('correctAnswerPoints')),
+                wrongAnswerPoints: parseFloat(formData.get('wrongAnswerPoints')),
                 questions: []
             };
             
@@ -1824,8 +1825,9 @@
                 
                 document.getElementById('numberOfQuestions').value = subject.numberOfQuestions;
                 document.getElementById('timeLimit').value = subject.timeLimit;
-                document.getElementById('correctAnswerPoints').value = subject.correctAnswerPoints || 1;
-                document.getElementById('wrongAnswerPoints').value = subject.wrongAnswerPoints || 0;
+                document.getElementById('correctAnswerPoints').value = subject.correctAnswerPoints ?? 1;
+document.getElementById('wrongAnswerPoints').value = subject.wrongAnswerPoints ?? 0;
+
                 
                 currentQuestions = subject.questions || [];
                 renderQuestions();
@@ -1853,8 +1855,8 @@
                 module: formData.get('module'),
                 numberOfQuestions: parseInt(formData.get('numberOfQuestions')),
                 timeLimit: parseInt(formData.get('timeLimit')),
-                correctAnswerPoints: parseInt(formData.get('correctAnswerPoints')),
-                wrongAnswerPoints: parseInt(formData.get('wrongAnswerPoints')),
+                correctAnswerPoints: parseFloat(formData.get('correctAnswerPoints')),
+                wrongAnswerPoints: parseFloat(formData.get('wrongAnswerPoints')),
                 questions: currentQuestions.filter(q => q.question && q.question.trim() !== '')
             };
             

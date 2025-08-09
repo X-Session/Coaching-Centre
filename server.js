@@ -106,9 +106,10 @@ app.get('/api/subjects', async (req, res) => {
                         module: subject.module || '',
                         numberOfQuestions: subject.numberOfQuestions,
                         timeLimit: subject.timeLimit,
-                        correctAnswerPoints: subject.correctAnswerPoints || 1,
-                        wrongAnswerPoints: subject.wrongAnswerPoints || 0
-                    });
+                        correctAnswerPoints: subject.correctAnswerPoints ?? 1,
+                        wrongAnswerPoints: subject.wrongAnswerPoints ?? 0
+                      });
+                      
                 }
             }
         }
@@ -178,10 +179,15 @@ app.post('/api/subject/:filename', async (req, res) => {
             module: module || existingSubject.module || '',
             numberOfQuestions: parseInt(numberOfQuestions),
             timeLimit: parseInt(timeLimit),
-            correctAnswerPoints: parseInt(correctAnswerPoints) || existingSubject.correctAnswerPoints || 1,
-            wrongAnswerPoints: parseInt(wrongAnswerPoints) || existingSubject.wrongAnswerPoints || 0,
+            correctAnswerPoints: isNaN(parseFloat(correctAnswerPoints))
+              ? (existingSubject.correctAnswerPoints ?? 1.0)
+              : parseFloat(correctAnswerPoints),
+            wrongAnswerPoints: isNaN(parseFloat(wrongAnswerPoints))
+              ? (existingSubject.wrongAnswerPoints ?? 0.0)
+              : parseFloat(wrongAnswerPoints),
             questions: questions
-        };
+          };
+          
         
         // Write to new location if moved
         await fs.writeFile(newFilepath, JSON.stringify(subject, null, 2));
@@ -237,10 +243,15 @@ app.post('/api/subject', async (req, res) => {
             module: module || '',
             numberOfQuestions: parseInt(numberOfQuestions),
             timeLimit: parseInt(timeLimit),
-            correctAnswerPoints: parseInt(correctAnswerPoints) || 1,
-            wrongAnswerPoints: parseInt(wrongAnswerPoints) || 0,
+            correctAnswerPoints: isNaN(parseFloat(correctAnswerPoints))
+              ? 1
+              : parseFloat(correctAnswerPoints),
+            wrongAnswerPoints: isNaN(parseFloat(wrongAnswerPoints))
+              ? 0
+              : parseFloat(wrongAnswerPoints),
             questions: questions
-        };
+          };
+          
 
         // Write the subject data to the file
         await fs.writeFile(filepath, JSON.stringify(subject, null, 2));
@@ -317,7 +328,7 @@ app.get('/api/notices', async (req, res) => {
 
 app.post('/api/notices', async (req, res) => {
     try {
-        const { title, content, priority, date, active } = req.body;
+        const { title, content, priority, date, active, link } = req.body;
         
         // Read existing notices
         const noticesData = await fs.readFile(NOTICES_FILE, 'utf8');
@@ -338,7 +349,8 @@ app.post('/api/notices', async (req, res) => {
         };
         
         // Add to notices
-        notices.push(newNotice);
+        notices.unshift(newNotice); // Adds to the beginning of the array
+
         
         // Save updated notices
         await fs.writeFile(NOTICES_FILE, JSON.stringify(notices, null, 2));
