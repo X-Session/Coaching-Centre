@@ -1,0 +1,16 @@
+{
+  "numberOfQuestions": 10,
+  "timeLimit": 30,
+  "questions": [
+    "What is the capital of France?",
+    "What is 2 + 2?",
+    "What is the largest planet in our solar system?",
+    "Who wrote Romeo and Juliet?",
+    "What is the chemical symbol for gold?",
+    "What year did World War II end?",
+    "What is the square root of 16?",
+    "What is the main component of the sun?",
+    "How many continents are there?",
+    "What is the largest ocean on Earth?"
+  ]
+}

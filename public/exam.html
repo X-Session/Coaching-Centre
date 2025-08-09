@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Subjects - Bright Minds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(to right, #004aad, #0078d7);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: cover;
+            /* padding: 40px 20px; */
+        }
+
+        /* Tab System Styles */
+        .tabs-container {
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tab:hover {
+            background: #f0f8ff;
+            color: #004aad;
+        }
+
+        .tab.active {
+            background: #004aad;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .subject-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #004aad;
+        }
+
+        .subject-module {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .subject-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .start-quiz-btn {
+            background: #004aad;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+
+        .start-quiz-btn:hover {
+            background: #003d8f;
+        }
+
+        .loading {
+            text-align: center;
+            /* padding: 40px; */
+            color: #666;
+        }
+
+        .error {
+            text-align: center;
+            padding: 40px;
+            color: #d32f2f;
+        }
+
+        .empty-tab {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .tabs {
+                padding: 3px;
+            }
+
+            .tab {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/" class="back-btn">← Back to Home</a>
+        <h1 id="examTitle">Loading...</h1>
+        <p id="examDescription">Select a subject to start your quiz</p>
+    </div>
+
+    <div class="container">
+        <div id="subjectsContainer" class="loading">
+            Loading subjects...
+        </div>
+    </div>
+
+    <script>
+        // Get exam name from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const examName = urlParams.get('exam');
+        
+        if (!examName) {
+            window.location.href = '/';
+        }
+
+        // Update page title
+        document.getElementById('examTitle').textContent = examName;
+        document.title = `${examName} - Bright Minds`;
+
+        function showTab(moduleName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab content
+            const selectedTabContent = document.getElementById(`tab-${moduleName.replace(/[^a-zA-Z0-9]/g, '-')}`);
+            if (selectedTabContent) {
+                selectedTabContent.classList.add('active');
+            }
+            
+            // Add active class to clicked tab
+            const selectedTab = document.querySelector(`[onclick="showTab('${moduleName}')"]`);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+        }
+
+        function createSubjectCard(subject) {
+            const subjectCard = document.createElement('div');
+            subjectCard.className = 'subject-card';
+            subjectCard.onclick = () => window.location.href = `/quiz/${encodeURIComponent(subject.filename)}`;
+            
+            subjectCard.innerHTML = `
+                <div class="subject-header">
+                    <div class="subject-name">${subject.name}</div>
+                    ${subject.module ? `<div class="subject-module">${subject.module}</div>` : ''}
+                </div>
+                <div class="subject-info">
+                    <div class="info-item">
+                        <div class="info-label">Questions</div>
+                        <div class="info-value">${subject.numberOfQuestions}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Time Limit</div>
+                        <div class="info-value">${subject.timeLimit} min</div>
+                    </div>
+                </div>
+                <button class="start-quiz-btn">Start Quiz</button>
+            `;
+            
+            return subjectCard;
+        }
+
+        async function loadExamSubjects() {
+            try {
+                const response = await fetch(`/api/exam-subjects/${encodeURIComponent(examName)}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const subjects = await response.json();
+                console.log('Subjects:', subjects);
+
+                const container = document.getElementById('subjectsContainer');
+                
+                if (subjects.length === 0) {
+                    container.innerHTML = '<div class="error">No subjects found for this exam.</div>';
+                    return;
+                }
+
+                // Group subjects by module
+                const groupedSubjects = {};
+                subjects.forEach(subject => {
+                    const module = subject.module || 'Uncategorized';
+                    if (!groupedSubjects[module]) {
+                        groupedSubjects[module] = [];
+                    }
+                    groupedSubjects[module].push(subject);
+                });
+
+                // Create tabs container
+                const tabsContainer = document.createElement('div');
+                tabsContainer.className = 'tabs-container';
+                
+                // Create tabs
+                const tabs = document.createElement('div');
+                tabs.className = 'tabs';
+                
+                // Create tab contents
+                const tabContents = document.createElement('div');
+                tabContents.className = 'tab-contents';
+                
+                let isFirstTab = true;
+                Object.keys(groupedSubjects).forEach(module => {
+                    const subjectsInModule = groupedSubjects[module];
+                    
+                    // Create tab button
+                    const tab = document.createElement('button');
+                    tab.className = `tab ${isFirstTab ? 'active' : ''}`;
+                    tab.textContent = `${module} (${subjectsInModule.length})`;
+                    tab.onclick = () => showTab(module);
+                    tabs.appendChild(tab);
+                    
+                    // Create tab content
+                    const tabContent = document.createElement('div');
+                    tabContent.id = `tab-${module.replace(/[^a-zA-Z0-9]/g, '-')}`;
+                    tabContent.className = `tab-content ${isFirstTab ? 'active' : ''}`;
+                    
+                    if (subjectsInModule.length === 0) {
+                        tabContent.innerHTML = '<div class="empty-tab">No subjects in this module.</div>';
+                    } else {
+                        const subjectsGrid = document.createElement('div');
+                        subjectsGrid.className = 'subjects-grid';
+                        
+                        subjectsInModule.forEach(subject => {
+                            const subjectCard = createSubjectCard(subject);
+                            subjectsGrid.appendChild(subjectCard);
+                        });
+                        
+                        tabContent.appendChild(subjectsGrid);
+                    }
+                    
+                    tabContents.appendChild(tabContent);
+                    isFirstTab = false;
+                });
+                
+                tabsContainer.appendChild(tabs);
+                tabsContainer.appendChild(tabContents);
+                container.innerHTML = '';
+                container.appendChild(tabsContainer);
+
+            } catch (error) {
+                console.error('Error loading subjects:', error);
+                document.getElementById('subjectsContainer').innerHTML = 
+                    '<div class="error">Failed to load subjects. Please try again.</div>';
+            }
+        }
+
+        // Load subjects when page loads
+        loadExamSubjects();
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Math",
+  "examName": "SSC CGL Tier 1",
+  "module": "Algebra",
+  "numberOfQuestions": 12,
+  "timeLimit": 12,
+  "correctAnswerPoints": 1,
+  "wrongAnswerPoints": 0,
+  "questions": []
+}

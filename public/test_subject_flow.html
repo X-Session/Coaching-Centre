@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Subject Flow</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-link {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 5px;
+        }
+        .test-link:hover {
+            background: #0056b3;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Subject Flow</h1>
+    
+    <div class="test-card info">
+        <h3>📋 Test Instructions</h3>
+        <p>This page helps you test the subject selection and direct quiz flow:</p>
+        <ol>
+            <li>Click "Subject Selection Page" to see all available subjects</li>
+            <li>Click on any subject card to go directly to that quiz</li>
+            <li>Verify that only the name input is shown (no subject selection)</li>
+            <li>Enter your name and start the quiz</li>
+        </ol>
+    </div>
+
+    <div class="test-card">
+        <h3>🔗 Test Links</h3>
+        <a href="/subject" class="test-link">📚 Subject Selection Page</a>
+        <a href="/quiz" class="test-link">🎯 Regular Quiz (with subject selection)</a>
+        <a href="/admin" class="test-link">⚙️ Admin Panel</a>
+    </div>
+
+    <div class="test-card">
+        <h3>🎯 Direct Subject Quiz Links</h3>
+        <p>These links should take you directly to specific subject quizzes:</p>
+        <a href="/quiz/biology.json" class="test-link">🧬 Biology Quiz</a>
+        <a href="/quiz/chemistry.json" class="test-link">⚗️ Chemistry Quiz</a>
+        <a href="/quiz/physics.json" class="test-link">⚡ Physics Quiz</a>
+        <a href="/quiz/math.json" class="test-link">🔢 Math Quiz</a>
+    </div>
+
+    <div class="test-card success">
+        <h3>✅ Expected Behavior</h3>
+        <ul>
+            <li><strong>Subject Selection Page:</strong> Shows all subjects as cards with scoring info</li>
+            <li><strong>Direct Quiz Links:</strong> Only asks for student name, subject is pre-selected</li>
+            <li><strong>Regular Quiz:</strong> Asks for both name and subject selection</li>
+            <li><strong>Scoring Display:</strong> Shows correct/wrong points and time limit</li>
+        </ul>
+    </div>
+
+    <div class="test-card">
+        <h3>🐛 Debug Information</h3>
+        <p>Open browser console (F12) to see debug logs when testing the quiz flow.</p>
+        <button onclick="clearLocalStorage()" class="test-link">🗑️ Clear localStorage</button>
+        <button onclick="showLocalStorage()" class="test-link">📋 Show localStorage</button>
+    </div>
+
+    <script>
+        function clearLocalStorage() {
+            localStorage.clear();
+            alert('localStorage cleared!');
+        }
+        
+        function showLocalStorage() {
+            const data = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                data[key] = localStorage.getItem(key);
+            }
+            console.log('localStorage contents:', data);
+            alert('Check console for localStorage contents');
+        }
+        
+        // Show current localStorage on page load
+        console.log('Current localStorage:', {
+            selectedSubject: localStorage.getItem('selectedSubject'),
+            selectedSubjectName: localStorage.getItem('selectedSubjectName')
+        });
+    </script>
+</body>
+</html> 

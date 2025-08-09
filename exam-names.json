@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "title": "SSC CGL Tier 1",
+    "description": "Staff Selection Commission Combined Graduate Level Tier 1"
+  },
+  {
+    "id": "2",
+    "title": "SSC CGL Tier 2",
+    "description": "Staff Selection Commission Combined Graduate Level Tier 2"
+  },
+  {
+    "id": "3",
+    "title": "Banking PO",
+    "description": "Banking Probationary Officer"
+  },
+  {
+    "id": "4",
+    "title": "Railway NTPC",
+    "description": "Railway Non-Technical Popular Categories"
+  },
+  {
+    "id": "5",
+    "title": "test",
+    "description": ""
+  },
+  {
+    "id": "6",
+    "title": "test4",
+    "description": ""
+  }
+]
