@@ -15,7 +15,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 15px;
         }
 
         .container {
@@ -29,18 +29,18 @@
 
         .header {
             color: white;
-            padding: 30px;
+            padding: 25px 20px;
             text-align: center;
             position: relative;
         }
 
         .header h1 {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             margin-bottom: 10px;
         }
 
         .header p {
-            font-size: 1.1rem;
+            font-size: 1rem;
             opacity: 0.9;
         }
 
@@ -51,8 +51,8 @@
             right: 0;
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             color: white;
-            padding: 15px 20px;
-            font-size: 1.2rem;
+            padding: 12px 18px;
+            font-size: 1.1rem;
             font-weight: 600;
             z-index: 1000;
             text-align: center;
@@ -60,30 +60,30 @@
         }
 
         .content {
-            padding: 30px;
+            padding: 25px 20px;
             max-width: 800px;
             margin: 0 auto;
         }
 
         .welcome-screen {
             text-align: center;
-            padding: 50px 20px;
+            padding: 40px 20px;
         }
 
         .welcome-screen h2 {
-            font-size: 2rem;
+            font-size: 1.8rem;
             margin-bottom: 20px;
             color: #333;
         }
 
         .welcome-screen p {
-            font-size: 1.1rem;
+            font-size: 1rem;
             color: #666;
             margin-bottom: 30px;
         }
 
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         label {
@@ -107,16 +107,45 @@
             border-color: #4facfe;
         }
 
+        /* Image styles for questions and options */
+        .question-image, .option-image {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .question-image img, .option-image img {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .question-image img:hover, .option-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .option-image img {
+            max-width: 100%;
+            max-height: 200px;
+        }
+
+        .question-image img {
+            max-width: 100%;
+            max-height: 300px;
+        }
+
         .start-btn {
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             color: white;
             border: none;
-            padding: 15px 30px;
+            padding: 14px 28px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             transition: transform 0.2s ease;
+            width: auto;
+            min-width: 200px;
         }
 
         .start-btn:hover {
@@ -128,8 +157,8 @@
         }
 
         .question-container {
-            margin-bottom: 30px;
-            padding: 25px;
+            margin-bottom: 25px;
+            padding: 22px 20px;
             background: #f8f9fa;
             border-radius: 10px;
             border-left: 5px solid #4facfe;
@@ -143,18 +172,18 @@
         }
 
         .question-text {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: #333;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             line-height: 1.4;
         }
 
         .options-container {
-            margin-top: 20px;
+            margin-top: 18px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
         .option-item {
@@ -163,10 +192,10 @@
             background: #fff;
             border: 1.5px solid #e0e0e0;
             border-radius: 8px;
-            padding: 14px 18px;
+            padding: 13px 16px;
             cursor: pointer;
             transition: border-color 0.2s, box-shadow 0.2s;
-            font-size: 1.08rem;
+            font-size: 1rem;
             gap: 12px;
         }
 
@@ -178,8 +207,8 @@
         .option-item input[type="radio"] {
             accent-color: #4facfe;
             margin-right: 12px;
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             flex-shrink: 0;
         }
 
@@ -187,7 +216,7 @@
             flex: 1;
             cursor: pointer;
             margin: 0;
-            font-size: 1.08rem;
+            font-size: 1rem;
             color: #222;
             line-height: 1.4;
             user-select: none;
@@ -227,6 +256,14 @@
             color: #333;
             cursor: pointer;
             transition: border-color 0.3s ease;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 40px;
         }
 
         select:hover {
@@ -380,6 +417,222 @@
             color: #666;
         }
 
+        .explanation-display {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .explanation-display strong {
+            color: #1976d2;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .explanation-display p {
+            color: #333;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Jump Questions Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .close-btn:hover {
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .question-number-btn {
+            width: 70px;
+            height: 70px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            color: #333;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .question-number-btn:hover {
+            border-color: #4facfe;
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .question-number-btn:active {
+            transform: translateY(0);
+        }
+
+        .question-number-btn.attempted {
+            border-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .question-number-btn.attempted:hover {
+            border-color: #1e7e34;
+            background: #c3e6cb;
+        }
+
+        .question-number-btn.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .question-number-btn.incorrect:hover {
+            border-color: #c82333;
+            background: #f1b0b7;
+        }
+
+        .question-number-btn.current {
+            border-color: #4facfe;
+            background: #e3f2fd;
+            color: #1976d2;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.3);
+        }
+
+        .question-number-btn.current:hover {
+            border-color: #1976d2;
+            background: #bbdefb;
+        }
+
+        .question-number-btn.attempted::after {
+            content: "✓";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 0.8rem;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .modal-footer {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .legend-color {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        .legend-color.attempted {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .legend-color.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .legend-color.current {
+            background: #e3f2fd;
+            border-color: #4facfe;
+        }
+
+        .legend-color.unattempted {
+            background: white;
+            border-color: #ddd;
+        }
+
         .progress-bar {
             width: 100%;
             height: 10px;
@@ -399,18 +652,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 30px;
+            margin-top: 25px;
+            gap: 15px;
         }
 
         .nav-btn {
             background: #6c757d;
             color: white;
             border: none;
-            padding: 12px 25px;
+            padding: 11px 22px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 1rem;
+            font-size: 0.95rem;
             transition: background 0.3s ease;
+            flex: 1;
+            min-width: 100px;
         }
 
         .nav-btn:hover {
@@ -501,16 +757,66 @@
             }
             
             .content {
-                padding: 20px;
-                padding-top: 70px; /* Add space for header timer */
+                padding: 15px;
+                padding-top: 80px; /* Add space for header timer */
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .welcome-screen {
+                padding: 30px 15px;
+            }
+            
+            .welcome-screen h2 {
+                font-size: 1.5rem;
+            }
+            
+            .welcome-screen p {
+                font-size: 1rem;
+            }
+            
+            .form-group {
+                margin-bottom: 20px;
+            }
+            
+            .start-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+                width: 100%;
+            }
+            
+            .question-container {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+            
+            .question-number {
+                font-size: 0.8rem;
+                margin-bottom: 12px;
             }
             
             .question-text {
                 font-size: 1.1rem;
+                margin-bottom: 20px;
+            }
+            
+            .options-container {
+                gap: 12px;
             }
             
             .option-item {
-                padding: 15px;
+                padding: 12px 15px;
+                gap: 10px;
             }
             
             .option-item label {
@@ -519,20 +825,320 @@
             
             .option-item input[type="radio"] {
                 transform: scale(1.1);
+                margin-right: 10px;
             }
             
             .timer {
-                font-size: 1.1rem;
-                padding: 12px 20px;
+                font-size: 1rem;
+                padding: 10px 15px;
             }
             
             .scoring-info {
-                padding: 10px !important;
+                padding: 12px !important;
+                margin-bottom: 15px;
             }
             
             .scoring-info > div {
                 flex-direction: column !important;
+                gap: 8px;
+            }
+            
+            .scoring-info > div > div {
+                font-size: 0.9rem;
+            }
+            
+            .progress-bar {
+                margin-bottom: 20px;
+            }
+            
+            .navigation {
+                margin-top: 20px;
+                flex-wrap: wrap;
                 gap: 10px;
+            }
+            
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                flex: 1;
+                min-width: 120px;
+            }
+            
+            .submit-screen {
+                padding: 30px 15px;
+            }
+            
+            .submit-screen h2 {
+                font-size: 1.5rem;
+            }
+            
+            .submit-screen p {
+                font-size: 1rem;
+            }
+            
+            #reviewSection h3 {
+                font-size: 1.3rem;
+            }
+            
+            .review-summary {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 15px;
+            }
+            
+            .summary-item {
+                padding: 12px;
+            }
+            
+            .summary-value {
+                font-size: 1.3rem;
+            }
+            
+            .review-question {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .review-question-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .question-status {
+                font-size: 0.8rem;
+                padding: 4px 10px;
+            }
+            
+            .review-question-text {
+                font-size: 1rem;
+            }
+            
+            .review-option {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .explanation-display {
+                padding: 12px;
+                margin-top: 15px;
+            }
+            
+            .explanation-display strong {
+                font-size: 0.9rem;
+            }
+            
+            .explanation-display p {
+                font-size: 0.9rem;
+            }
+            
+            /* Modal responsiveness */
+            .modal-content {
+                padding: 20px;
+                max-width: 95%;
+                max-height: 90vh;
+            }
+            
+            .modal-title {
+                font-size: 1.3rem;
+            }
+            
+            .questions-grid {
+                grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+                gap: 10px;
+            }
+            
+            .question-number-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1rem;
+            }
+            
+            .legend {
+                gap: 15px;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .legend-item {
+                font-size: 0.8rem;
+            }
+            
+            /* Image responsiveness */
+            .question-image img {
+                max-height: 200px;
+            }
+            
+            .option-image img {
+                max-height: 150px;
+            }
+        }
+        
+        /* Extra small devices */
+        @media (max-width: 480px) {
+            .container {
+                margin: 5px;
+                border-radius: 8px;
+            }
+            
+            .content {
+                padding: 10px;
+                padding-top: 70px;
+            }
+            
+            .header {
+                padding: 15px 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .welcome-screen {
+                padding: 20px 10px;
+            }
+            
+            .welcome-screen h2 {
+                font-size: 1.3rem;
+            }
+            
+            .question-container {
+                padding: 15px 10px;
+            }
+            
+            .question-text {
+                font-size: 1rem;
+            }
+            
+            .option-item {
+                padding: 10px 12px;
+            }
+            
+            .option-item label {
+                font-size: 0.9rem;
+            }
+            
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+                min-width: 100px;
+            }
+            
+            .scoring-info > div > div {
+                font-size: 0.8rem;
+            }
+            
+            .modal-content {
+                padding: 15px;
+            }
+            
+            .questions-grid {
+                grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+                gap: 8px;
+            }
+            
+            .question-number-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Mobile-specific improvements */
+        @media (max-width: 768px) {
+            select {
+                font-size: 16px; /* Prevents zoom on iOS */
+                padding: 14px 15px;
+            }
+            
+            input, textarea {
+                font-size: 16px; /* Prevents zoom on iOS */
+                padding: 14px;
+            }
+            
+            .start-btn {
+                font-size: 16px; /* Prevents zoom on iOS */
+                padding: 16px 28px;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .nav-btn {
+                font-size: 16px; /* Prevents zoom on iOS */
+                padding: 14px 20px;
+                min-height: 44px; /* Better touch target */
+            }
+            
+            .question-number-btn {
+                min-height: 44px; /* Better touch target */
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            .close-btn {
+                min-height: 44px; /* Better touch target */
+                min-width: 44px;
+            }
+            
+            /* Improve touch targets */
+            .option-item {
+                min-height: 44px;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            .option-item input[type="radio"] {
+                min-width: 20px;
+                min-height: 20px;
+            }
+            
+            /* Better spacing for mobile */
+            .welcome-screen {
+                padding: 25px 15px;
+            }
+            
+            .question-container {
+                padding: 18px 15px;
+            }
+            
+            .options-container {
+                gap: 10px;
+            }
+            
+            .option-item {
+                padding: 12px 15px;
+            }
+            
+            /* Improve modal on mobile */
+            .modal-overlay {
+                padding: 10px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                max-height: 90vh;
+            }
+            
+            .questions-grid {
+                grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+                gap: 10px;
+            }
+            
+            .question-number-btn {
+                width: 65px;
+                height: 65px;
+                font-size: 0.9rem;
+            }
+            
+            .legend {
+                gap: 12px;
+            }
+            
+            .legend-item {
+                font-size: 0.75rem;
+            }
+            
+            .legend-color {
+                width: 16px;
+                height: 16px;
             }
         }
     </style>
@@ -598,8 +1204,44 @@
 
                 <div class="navigation">
                     <button class="nav-btn" id="prevBtn" onclick="previousQuestion()">← Previous</button>
+                    <button class="nav-btn" id="jumpBtn" onclick="showJumpQuestions()">🔍 Jump Questions</button>
                     <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Next →</button>
                     <button class="nav-btn primary" id="submitBtn" onclick="submitQuiz()" style="display: none;">Submit Quiz</button>
+                </div>
+            </div>
+
+            <!-- Jump Questions Modal -->
+            <div id="jumpQuestionsModal" class="modal-overlay">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title" id="modalTitle">🔍 Jump to Question</h3>
+                        <button class="close-btn" onclick="closeJumpQuestions()">&times;</button>
+                    </div>
+                    
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color current"></div>
+                            <span>Current Question</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color attempted"></div>
+                            <span>Attempted</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color unattempted"></div>
+                            <span>Not Attempted</span>
+                        </div>
+                    </div>
+                    
+                    <div class="questions-grid" id="questionsGrid">
+                        <!-- Question numbers will be generated here -->
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <p style="color: #666; font-size: 0.9rem; margin: 0;">
+                            Click on any question number to jump to that question
+                        </p>
+                    </div>
                 </div>
             </div>
 
@@ -611,7 +1253,12 @@
                 
                 <!-- Review Section -->
                 <div id="reviewSection" style="display: none;">
-                    <h3>📋 Quiz Review</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>📋 Quiz Review</h3>
+                        <button class="nav-btn" onclick="showJumpQuestionsReview()" style="background: #4facfe; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;">
+                            🔍 Jump to Question
+                        </button>
+                    </div>
                     <div class="review-summary">
                         <div class="summary-item">
                             <span class="summary-label">Questions Attempted:</span>
@@ -855,7 +1502,10 @@
             container.innerHTML = `
                 <div class="question-container">
                     <div class="question-number">Question ${currentQuestionIndex + 1} of ${quizConfig.questions.length}</div>
-                    <div class="question-text">${question.question}</div>
+                    <div class="question-text">
+                        ${question.question}
+                        ${question.questionImage ? `<div class="question-image"><img src="${question.questionImage}" alt="Question Image" style="max-width: 100%; max-height: 300px; margin-top: 15px;"></div>` : ''}
+                    </div>
                     <div class="options-container">
                         ${question.options.map((option, index) => `
                             <div class="option-item">
@@ -865,7 +1515,10 @@
                                        value="${index}" 
                                        ${answers[currentQuestionIndex] === index ? 'checked' : ''}
                                        onchange="saveAnswer(${currentQuestionIndex}, ${index})">
-                                <label for="option_${currentQuestionIndex}_${index}">${option}</label>
+                                <label for="option_${currentQuestionIndex}_${index}">
+                                    ${option}
+                                    ${(question.optionImages && question.optionImages[index]) ? `<div class="option-image"><img src="${question.optionImages[index]}" alt="Option Image" style="max-width: 100%; max-height: 200px; margin-top: 10px;"></div>` : ''}
+                                </label>
                             </div>
                         `).join('')}
                     </div>
@@ -1040,7 +1693,10 @@
                         <span class="question-number">Question ${index + 1}</span>
                         <span class="question-status ${statusClass}">${statusText}</span>
                     </div>
-                    <div class="review-question-text">${question.question}</div>
+                    <div class="review-question-text">
+                        ${question.question}
+                        ${question.questionImage ? `<div class="question-image"><img src="${question.questionImage}" alt="Question Image" style="max-width: 100%; max-height: 200px; margin-top: 10px;"></div>` : ''}
+                    </div>
                     <div class="review-options">
                         ${question.options.map((option, optionIndex) => {
                             let optionClass = 'review-option option-normal';
@@ -1054,9 +1710,16 @@
                                 optionText = `${option} (Your Answer)`;
                             }
                             
-                            return `<div class="${optionClass}">${optionText}</div>`;
+                            return `<div class="${optionClass}">
+                                ${optionText}
+                                ${(question.optionImages && question.optionImages[optionIndex]) ? `<div class="option-image"><img src="${question.optionImages[optionIndex]}" alt="Option Image" style="max-width: 100%; max-height: 150px; margin-top: 8px;"></div>` : ''}
+                            </div>`;
                         }).join('')}
                     </div>
+                    ${question.explanation ? `<div class="explanation-display">
+                        <strong>Explanation:</strong>
+                        <p>${question.explanation}</p>
+                    </div>` : ''}
                 `;
                 
                 reviewContainer.appendChild(questionDiv);
@@ -1074,6 +1737,172 @@
                 messageDiv.className = 'message';
             }, 5000);
         }
+
+        // Show jump questions modal
+        function showJumpQuestions() {
+            const modal = document.getElementById('jumpQuestionsModal');
+            const questionsGrid = document.getElementById('questionsGrid');
+            const modalTitle = document.getElementById('modalTitle');
+            const legend = document.querySelector('.legend');
+            
+            // Set modal title for quiz mode
+            modalTitle.textContent = '🔍 Jump to Question';
+            
+            // Update legend for quiz mode (don't reveal correct/incorrect)
+            legend.innerHTML = `
+                <div class="legend-item">
+                    <div class="legend-color current"></div>
+                    <span>Current Question</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color attempted"></div>
+                    <span>Attempted</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color unattempted"></div>
+                    <span>Not Attempted</span>
+                </div>
+            `;
+            
+            // Generate question number buttons
+            questionsGrid.innerHTML = '';
+            
+            for (let i = 0; i < quizConfig.questions.length; i++) {
+                const questionBtn = document.createElement('button');
+                questionBtn.className = 'question-number-btn';
+                questionBtn.textContent = i + 1;
+                
+                // Add appropriate classes based on status
+                if (i === currentQuestionIndex) {
+                    questionBtn.classList.add('current');
+                } else if (answers[i] !== null && answers[i] !== undefined) {
+                    // During quiz, only show "attempted" status, not correct/incorrect
+                    questionBtn.classList.add('attempted');
+                }
+                
+                // Add click event to jump to question
+                questionBtn.onclick = () => jumpToQuestion(i);
+                
+                questionsGrid.appendChild(questionBtn);
+            }
+            
+            // Show modal
+            modal.style.display = 'flex';
+        }
+
+        // Show jump questions modal for review mode
+        function showJumpQuestionsReview() {
+            const modal = document.getElementById('jumpQuestionsModal');
+            const questionsGrid = document.getElementById('questionsGrid');
+            const modalTitle = document.getElementById('modalTitle');
+            const legend = document.querySelector('.legend');
+            
+            // Set modal title for review mode
+            modalTitle.textContent = '🔍 Jump to Question in Review';
+            
+            // Update legend for review mode (show correct/incorrect)
+            legend.innerHTML = `
+                <div class="legend-item">
+                    <div class="legend-color current"></div>
+                    <span>Current Question</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color attempted"></div>
+                    <span>Correct Answer</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color incorrect"></div>
+                    <span>Wrong Answer</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color unattempted"></div>
+                    <span>Not Attempted</span>
+                </div>
+            `;
+            
+            // Generate question number buttons
+            questionsGrid.innerHTML = '';
+            
+            for (let i = 0; i < quizConfig.questions.length; i++) {
+                const questionBtn = document.createElement('button');
+                questionBtn.className = 'question-number-btn';
+                questionBtn.textContent = i + 1;
+                
+                // Add appropriate classes based on status
+                if (answers[i] !== null && answers[i] !== undefined) {
+                    if (quizConfig.questions[i].correctAnswer === answers[i]) {
+                        questionBtn.classList.add('attempted'); // Correct answer
+                    } else {
+                        questionBtn.classList.add('incorrect'); // Wrong answer
+                    }
+                }
+                
+                // Add click event to jump to question in review
+                questionBtn.onclick = () => jumpToQuestionReview(i);
+                
+                questionsGrid.appendChild(questionBtn);
+            }
+            
+            // Show modal
+            modal.style.display = 'flex';
+        }
+
+        // Close jump questions modal
+        function closeJumpQuestions() {
+            const modal = document.getElementById('jumpQuestionsModal');
+            modal.style.display = 'none';
+        }
+
+        // Jump to specific question
+        function jumpToQuestion(questionIndex) {
+            if (questionIndex >= 0 && questionIndex < quizConfig.questions.length) {
+                currentQuestionIndex = questionIndex;
+                renderQuestion();
+                updateProgress();
+                closeJumpQuestions();
+            }
+        }
+
+        // Jump to specific question in review mode
+        function jumpToQuestionReview(questionIndex) {
+            if (questionIndex >= 0 && questionIndex < quizConfig.questions.length) {
+                // Scroll to the specific question in the review section
+                const reviewQuestions = document.querySelectorAll('.review-question');
+                if (reviewQuestions[questionIndex]) {
+                    reviewQuestions[questionIndex].scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'start' 
+                    });
+                    
+                    // Add a highlight effect to the jumped question
+                    reviewQuestions[questionIndex].style.border = '3px solid #4facfe';
+                    reviewQuestions[questionIndex].style.boxShadow = '0 0 20px rgba(79, 172, 254, 0.3)';
+                    
+                    // Remove highlight after 3 seconds
+                    setTimeout(() => {
+                        reviewQuestions[questionIndex].style.border = '1px solid #e0e0e0';
+                        reviewQuestions[questionIndex].style.boxShadow = 'none';
+                    }, 3000);
+                }
+                
+                closeJumpQuestions();
+            }
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('jumpQuestionsModal');
+            if (event.target === modal) {
+                closeJumpQuestions();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeJumpQuestions();
+            }
+        });
 
         // Initialize the quiz
         loadUserInfo();

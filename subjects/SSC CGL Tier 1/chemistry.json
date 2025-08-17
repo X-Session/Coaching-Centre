@@ -2,7 +2,7 @@
   "name": "Chemistry",
   "examName": "SSC CGL Tier 1",
   "module": "Algebra",
-  "numberOfQuestions": 2,
+  "numberOfQuestions": 3,
   "timeLimit": 1,
   "correctAnswerPoints": 1,
   "wrongAnswerPoints": 0.33,
@@ -15,7 +15,15 @@
         "Fe",
         "Cu"
       ],
-      "correctAnswer": 1
+      "correctAnswer": 1,
+      "questionImage": "/uploads/images/1755181764646-923688941-text.png",
+      "optionImages": [
+        "/uploads/images/1755181777975-54130221-text.png",
+        "",
+        "",
+        ""
+      ],
+      "explanation": "test working "
     },
     {
       "question": "What is the atomic number of carbon?",
@@ -36,16 +44,6 @@
         "Oxygen"
       ],
       "correctAnswer": 1
-    },
-    {
-      "question": "ds",
-      "options": [
-        "ss",
-        "sd",
-        "sd",
-        "sd"
-      ],
-      "correctAnswer": 0
     }
   ]
 }
