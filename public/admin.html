@@ -87,29 +87,56 @@
             display: block;
         }
 
+        /* Form styling */
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
-        label {
+        .form-group label {
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
             color: #333;
         }
 
-        input, textarea {
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
             width: 100%;
             padding: 12px;
             border: 2px solid #ddd;
             border-radius: 8px;
             font-size: 1rem;
             transition: border-color 0.3s ease;
+            box-sizing: border-box;
         }
 
-        input:focus, textarea:focus {
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
             outline: none;
             border-color: #4facfe;
+            box-shadow: 0 0 0 2px rgba(79, 172, 254, 0.1);
+        }
+
+        /* Number input specific styling */
+        .form-group input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .form-group input[type="number"]::-webkit-outer-spin-button,
+        .form-group input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Help text styling */
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
         }
 
         .questions-container {
@@ -628,7 +655,8 @@
                         </div>
                         <div class="form-group">
                             <label for="newWrongAnswerPoints">Points Deducted for Wrong Answer:</label>
-                            <input type="number" id="newWrongAnswerPoints" name="wrongAnswerPoints" min="0" max="5" value="0" required>
+                            <input step="0.01" type="number" id="newWrongAnswerPoints" name="wrongAnswerPoints" min="0" max="5" value="0" placeholder="e.g., 0, 0.5, 1" required>
+                            <small style="color: #666; font-size: 0.9rem;">Enter 0 for no penalty, or any decimal value like 0.5, 1.25, etc.</small>
                         </div>
                         <button type="submit" class="save-btn">Create Subject</button>
                         <button type="button" class="nav-btn" onclick="hideCreateSubjectForm()">Cancel</button>
@@ -733,7 +761,8 @@
 
                     <div class="form-group">
                         <label for="wrongAnswerPoints">Points Deducted for Wrong Answer:</label>
-                        <input step="any" type="number" id="wrongAnswerPoints" name="wrongAnswerPoints" min="0" max="5" value="0" required>
+                        <input step="0.01" type="number" id="wrongAnswerPoints" name="wrongAnswerPoints" min="0" max="5" value="0" placeholder="e.g., 0, 0.5, 1" required>
+                        <small style="color: #666; font-size: 0.9rem;">Enter 0 for no penalty, or any decimal value like 0.5, 1.25, etc.</small>
                     </div>
 
                     <div class="form-group">
@@ -1362,8 +1391,22 @@ document.getElementById('wrongAnswerPoints').value = subject.wrongAnswerPoints ?
             e.preventDefault();
             
             const formData = new FormData(e.target);
-            const subject = {
-                name: formData.get('subjectName'),
+            
+            // Debug logging
+            console.log('Form data:', {
+                name: formData.get('name'),
+                examName: formData.get('examName'),
+                module: formData.get('module'),
+                numberOfQuestions: formData.get('numberOfQuestions'),
+                timeLimit: formData.get('timeLimit'),
+                correctAnswerPoints: formData.get('correctAnswerPoints'),
+                wrongAnswerPoints: formData.get('wrongAnswerPoints')
+            });
+            
+            const config = {
+                name: formData.get('name'),
+                examName: formData.get('examName'),
+                module: formData.get('module'),
                 numberOfQuestions: parseInt(formData.get('numberOfQuestions')),
                 timeLimit: parseInt(formData.get('timeLimit')),
                 correctAnswerPoints: parseFloat(formData.get('correctAnswerPoints')),
@@ -1371,16 +1414,19 @@ document.getElementById('wrongAnswerPoints').value = subject.wrongAnswerPoints ?
                 questions: []
             };
             
+            console.log('Parsed config:', config);
+            
             try {
-                const response = await fetch('/api/subject', {
+                const response = await fetch('/api/subjects', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify(subject)
+                    body: JSON.stringify(config)
                 });
                 
                 const result = await response.json();
+                
                 if (result.success) {
                     showMessage('Subject created successfully!', 'success');
                     hideCreateSubjectForm();
@@ -1389,6 +1435,7 @@ document.getElementById('wrongAnswerPoints').value = subject.wrongAnswerPoints ?
                     showMessage('Failed to create subject', 'error');
                 }
             } catch (error) {
+                console.error('Error creating subject:', error);
                 showMessage('Failed to create subject', 'error');
             }
         });
