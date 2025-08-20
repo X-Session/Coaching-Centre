@@ -1,3 +1,155 @@
 [
-  
+  {
+    "studentNumber": 1,
+    "studentName": "X-Session",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      null,
+      null,
+      null
+    ],
+    "timeTaken": 16,
+    "attemptedCount": 0,
+    "correctCount": 0,
+    "totalScore": 0,
+    "maxPossibleScore": 3,
+    "submittedAt": "2025-08-20T15:46:18.442Z"
+  },
+  {
+    "studentNumber": 2,
+    "studentName": "X-Session",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      null,
+      null,
+      null
+    ],
+    "timeTaken": 1,
+    "attemptedCount": 0,
+    "correctCount": 0,
+    "totalScore": 0,
+    "maxPossibleScore": 3,
+    "submittedAt": "2025-08-20T15:57:35.793Z"
+  },
+  {
+    "studentNumber": 3,
+    "studentName": "X-Session",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      null,
+      null,
+      null
+    ],
+    "timeTaken": 1,
+    "attemptedCount": 0,
+    "correctCount": 0,
+    "totalScore": 0,
+    "maxPossibleScore": 3,
+    "submittedAt": "2025-08-20T16:07:12.606Z"
+  },
+  {
+    "studentNumber": 4,
+    "studentName": "X-Session",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      null,
+      null,
+      null
+    ],
+    "timeTaken": 1,
+    "attemptedCount": 0,
+    "correctCount": 0,
+    "totalScore": 0,
+    "maxPossibleScore": 3,
+    "submittedAt": "2025-08-20T16:08:38.604Z"
+  },
+  {
+    "studentNumber": 5,
+    "studentName": "X-Session",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      null,
+      null,
+      null
+    ],
+    "timeTaken": 2,
+    "attemptedCount": 0,
+    "correctCount": 0,
+    "totalScore": 0,
+    "maxPossibleScore": 3,
+    "submittedAt": "2025-08-20T16:14:02.604Z"
+  },
+  {
+    "studentNumber": 6,
+    "studentName": "X-Session",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      null,
+      null,
+      null
+    ],
+    "timeTaken": 0,
+    "attemptedCount": 0,
+    "correctCount": 0,
+    "totalScore": 0,
+    "maxPossibleScore": 3,
+    "submittedAt": "2025-08-20T16:15:09.987Z"
+  },
+  {
+    "studentNumber": 7,
+    "studentName": "X-Session",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      null,
+      null,
+      null
+    ],
+    "timeTaken": 1,
+    "attemptedCount": 0,
+    "correctCount": 0,
+    "totalScore": 0,
+    "maxPossibleScore": 3,
+    "submittedAt": "2025-08-20T16:23:47.013Z"
+  },
+  {
+    "studentNumber": 8,
+    "studentName": "X-Session",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      null,
+      null,
+      null
+    ],
+    "timeTaken": 1,
+    "attemptedCount": 0,
+    "correctCount": 0,
+    "totalScore": 0,
+    "maxPossibleScore": 3,
+    "submittedAt": "2025-08-20T16:30:04.011Z"
+  },
+  {
+    "studentNumber": 9,
+    "studentName": "X-Session",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      null,
+      null,
+      null
+    ],
+    "timeTaken": 1,
+    "attemptedCount": 0,
+    "correctCount": 0,
+    "totalScore": 0,
+    "maxPossibleScore": 3,
+    "submittedAt": "2025-08-20T16:34:04.174Z"
+  }
 ]

@@ -23,7 +23,7 @@
             margin: 0 auto;
             background: white;
             border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            /* box-shadow: 0 20px 40px rgba(0,0,0,0.1); */
             overflow: hidden;
         }
 
@@ -45,19 +45,25 @@
         }
 
         .timer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            padding: 12px 18px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            z-index: 1000;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: fit-content;
+  min-width: 120px;
+  background-color: white;
+  background: linear-gradient(235deg, #4facfe 0%, #00ddff 100%);
+  color: rgb(255, 255, 255);
+  padding: 6px 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  z-index: 1000;
+  text-align: center;
+  border-radius: 0 0 14px 14px; /* only bottom rounded */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  backdrop-filter: blur(8px);
+}
+
 
         .content {
             padding: 25px 20px;
@@ -116,7 +122,7 @@
         .question-image img, .option-image img {
             border: 2px solid #ddd;
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            /* box-shadow: 0 2px 8px rgba(0,0,0,0.1); */
             transition: transform 0.2s ease;
         }
 
@@ -1141,12 +1147,71 @@
                 height: 16px;
             }
         }
+
+        .jump-btn {
+  position: fixed;
+  display: none;
+  top: 12px;
+  right: 0;
+  background: linear-gradient(235deg, #4facfe 0%, #00ddff 100%);
+
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 20px 0 0 20px; /* round only left side */
+  cursor: pointer;
+  z-index: 1100;
+  box-shadow: -4px 4px 10px rgba(0,0,0,0.15);
+  transition: all 0.2s ease-in-out;
+}
+
+.jump-btn:hover {
+  box-shadow: -6px 6px 14px rgba(0,0,0,0.25);
+}
+
+.home-btn {
+  position: fixed;
+  top: 12px;
+
+  /* top: 60px; adjust so it sits below Jump button */
+  left: 0;
+  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+  padding: 12px 14px;
+  border-radius: 0px 20px 20px 0; /* rounded left, flat right */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1100;
+  box-shadow: -4px 4px 10px rgba(0,0,0,0.15);
+  transition: all 0.2s ease-in-out;
+}
+
+.home-btn:hover {
+  /* transform: translateX(-4px); */
+  box-shadow: -6px 6px 14px rgba(0,0,0,0.25);
+}
+
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <div class="timer" id="timer">Time: --:--</div>
+            <a href="/" class="home-btn" title="Home">
+                <!-- SVG Home Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="white">
+                  <path d="M3 9.5L12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+                </svg>
+              </a>
+              
+            <div class="timer" id="timer" style="display: none;">Time: --:--</div>
+            <button id="jumpBtn" class="jump-btn" onclick="showJumpQuestions()"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 24 24">
+                <path d="M20 12H8l5 5-1.5 1.5L4 12l7.5-6.5L13 7l-5 5h12z"/>
+              </svg>
+              </button>
+
         </div>
 
         <div class="content">
@@ -1204,7 +1269,7 @@
 
                 <div class="navigation">
                     <button class="nav-btn" id="prevBtn" onclick="previousQuestion()">← Previous</button>
-                    <button class="nav-btn" id="jumpBtn" onclick="showJumpQuestions()">🔍 Jump Questions</button>
+                    <!-- <button class="nav-btn" id="jumpBtn" onclick="showJumpQuestions()">🔍 Jump Questions</button> -->
                     <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">Next →</button>
                     <button class="nav-btn primary" id="submitBtn" onclick="submitQuiz()" style="display: none;">Submit Quiz</button>
                 </div>
@@ -1447,6 +1512,8 @@
         // Start quiz
         function startQuiz() {
             document.getElementById('loadingScreen').style.display = 'none';
+            document.getElementById('timer').style.display = 'block';
+            document.getElementById('jumpBtn').style.display = 'block';
             document.getElementById('quizScreen').style.display = 'block';
             
             startTime = new Date();
@@ -1484,9 +1551,9 @@
             const minutes = Math.floor(timeLeft / 60);
             const seconds = timeLeft % 60;
             
-            const warningDiv = document.createElement('div');
-            warningDiv.className = 'time-warning';
-            warningDiv.textContent = `⚠️ Time is running out! ${minutes}:${seconds.toString().padStart(2, '0')} remaining`;
+            // const warningDiv = document.createElement('div');
+            // warningDiv.className = 'time-warning';
+            // warningDiv.textContent = `⚠️ Time is running out! ${minutes}:${seconds.toString().padStart(2, '0')} remaining`;
             
             const messageDiv = document.getElementById('message');
             if (!messageDiv.querySelector('.time-warning')) {
