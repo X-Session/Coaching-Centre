@@ -1,0 +1,41 @@
+{
+  "name": "Physics",
+  "examName": "SSC CGL Tier 1",
+  "module": "Mechanics",
+  "numberOfQuestions": 10,
+  "timeLimit": 30,
+  "correctAnswerPoints": 1,
+  "wrongAnswerPoints": 0,
+  "questions": [
+    {
+      "question": "What is the SI unit of force?",
+      "options": [
+        "Joule",
+        "Watt",
+        "Newton",
+        "Pascal"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "What is the speed of light in vacuum?",
+      "options": [
+        "299,792 km/s",
+        "199,792 km/s",
+        "399,792 km/s",
+        "499,792 km/s"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Which law states that every action has an equal and opposite reaction?",
+      "options": [
+        "Newton's First Law",
+        "Newton's Second Law",
+        "Newton's Third Law",
+        "Law of Gravity"
+      ],
+      "correctAnswer": 2
+    }
+  ]
+}

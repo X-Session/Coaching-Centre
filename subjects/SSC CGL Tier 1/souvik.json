@@ -1,0 +1,11 @@
+{
+  "name": "souvik",
+  "examName": "SSC CGL Tier 1",
+  "module": "Chemistry",
+  "numberOfQuestions": 23,
+  "timeLimit": 1,
+  "correctAnswerPoints": 1,
+  "wrongAnswerPoints": 0,
+  "wrongAnswerThreshold": 1,
+  "questions": []
+}

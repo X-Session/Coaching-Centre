@@ -1,0 +1,10 @@
+{
+  "name": "rrr",
+  "examName": "Railway NTPC",
+  "module": "test science",
+  "numberOfQuestions": 5,
+  "timeLimit": 5,
+  "correctAnswerPoints": 1,
+  "wrongAnswerPoints": 0,
+  "questions": []
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "1",
+    "title": "SSC CGL 2025 Tier 1 Exam Date Announced",
+    "content": "Check your admit card for the upcoming SSC CGL 2025 Tier 1 examination.",
+    "date": "2025-08-08",
+    "priority": "high",
+    "active": true,
+    "link": ""
+  },
+  {
+    "id": "2",
+    "title": "New batch for Banking PO starts from 15th August 2025",
+    "content": "Enroll now for our comprehensive Banking PO preparation course.",
+    "date": "2025-01-10",
+    "priority": "medium",
+    "active": true
+  },
+  {
+    "id": "3",
+    "title": "Free Weekly Current Affairs PDF updated",
+    "content": "Download the latest current affairs PDF covering important events of the week.",
+    "date": "2025-08-08",
+    "priority": "low",
+    "active": true,
+    "link": "http://localhost:3000/pdfs/test1.pdf"
+  },
+  {
+    "id": "4",
+    "title": "RRB NTPC Stage II mock test available",
+    "content": "Practice with our latest RRB NTPC Stage II mock test designed by experts.",
+    "date": "2025-08-08",
+    "priority": "medium",
+    "active": true,
+    "link": ""
+  }
+]

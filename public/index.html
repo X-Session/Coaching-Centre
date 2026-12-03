@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bright Minds Coaching Center</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Nav Header */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #004aad;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    nav h1 {
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: white;
+      margin: 4px 0;
+    }
+
+
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+ 
+  nav ul {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: #004aad;
+    padding: 15px 0;
+    display: none;
+  }
+
+  nav ul.show {
+    display: flex;
+  }
+
+  nav ul li {
+    text-align: center;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  nav ul li:first-child {
+    border-top: none;
+  }
+}
+    header {
+      padding-top: 80px;
+      background: linear-gradient(to right, #004aad, #0078d7);
+      color: white;
+      text-align: center;
+      padding: 90px 20px 70px;
+    }
+
+    header h2 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2.section-title {
+      text-align: center;
+      color: #004aad;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .intro p {
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+      color: #555;
+    }
+
+    .notice-board {
+      background: #fffbe6;
+      border: 1px solid #ffdd57;
+      padding: 0px;
+      border-radius: 10px;
+    }
+
+    .notice-board ul {
+      list-style: none;
+    }
+
+    .notice-board li {
+      margin-bottom: 10px;
+      padding-left: 15px;
+      position: relative;
+    }
+
+    .notice-board li::before {
+      content: "📌";
+      position: absolute;
+      left: 0;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .quiz-card {
+      background: #f0f4ff;
+      border: 2px solid #c3d6ff;
+      border-radius: 10px;
+      text-align: center;
+      padding: 20px;
+      color: #004aad;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .quiz-card:hover {
+      background: #004aad;
+      color: white;
+      transform: scale(1.03);
+    }
+
+    /* Login Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .modal-header h2 {
+      color: #004aad;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-header p {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #004aad;
+    }
+
+    .login-btn {
+      background: linear-gradient(135deg, #004aad, #0078d7);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      width: 100%;
+      transition: transform 0.2s ease;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .user-info {
+      background: #e3f2fd;
+      border: 2px solid #004aad;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .user-info h3 {
+      color: #004aad;
+      margin-bottom: 10px;
+    }
+
+    .logout-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .logout-btn:hover {
+      background: #c82333;
+    }
+
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .course-item {
+      background: #fff;
+      border-left: 5px solid #004aad;
+      padding: 15px;
+      border-radius: 5px;
+      font-weight: 500;
+      color: #222;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+  </style>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/home.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <h1>Bright Minds</h1>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#notices">Notices</a></li>
+      <li><a href="#quizzes">Quizzes</a></li>
+      <!-- <li><a href="#courses">Courses</a></li> -->
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero / Header -->
+  <header id="home">
+    <h2>Bright Minds Coaching Center</h2>
+    <p>Crack SSC, Banking, Railways & Government Exams with Expert Guidance</p>
+  </header>
+
+  <!-- Introduction -->
+  <section class="intro">
+    <h2 class="section-title">Welcome to Bright Minds</h2>
+    <p>
+      We are dedicated to helping aspirants prepare for competitive exams like SSC, Banking, Railways, UPSC, and more. Our expert faculty, structured courses, and real-time mock tests ensure that you’re always ahead of the competition.
+    </p>
+  </section>
+
+  <!-- Notice Board -->
+  <section id="notices">
+    <h2 class="section-title">📢 Notice Board</h2>
+    <div class="notice-board">
+      <ul id="noticesList">
+        <li>Loading notices...</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Quiz Sections -->
+  <section id="quizzes">
+    <h2 class="section-title">🎓Exams Section</h2>
+    <div class="quiz-grid">
+      <!-- <a href="#" class="quiz-card">SSC General Awareness</a>
+      <a href="#" class="quiz-card">Banking Quantitative Aptitude</a>
+      <a href="#" class="quiz-card">Railway Reasoning</a>
+      <a href="#" class="quiz-card">Current Affairs</a>
+      <a href="#" class="quiz-card">General English</a>
+      <a href="#" class="quiz-card">Mock Tests</a>
+      <a href="#" class="quiz-card">UPSC GS Prelims</a>
+      <a href="#" class="quiz-card">State PSC GK</a> -->
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Courses Offered -->
+  <!-- <section id="courses">
+    <h2 class="section-title">🎓Exams Section</h2>
+    <div class="course-list">
+      <div class="course-item">SSC CGL / CHSL / MTS</div>
+      <div class="course-item">IBPS PO / Clerk</div>
+      <div class="course-item">RRB NTPC / Group D</div>
+      <div class="course-item">UPSC Prelims Foundation</div>
+      <div class="course-item">State PSC (WBPSC, UPPSC etc.)</div>
+      <div class="course-item">CTET / TET Exams</div>
+    </div>
+  </section> -->
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="section-title">📞 Contact Us</h2>
+    <p style="text-align: center; color: #555; font-size: 1rem;">
+      Have questions? Reach out to us!
+    </p>
+    <div style="text-align: center; margin-top: 20px;">
+      <p><strong>Phone:</strong> +91-9876543210</p>
+      <p><strong>Email:</strong> info@brightminds.com</p>
+      <p><strong>Address:</strong> 123 Knowledge Lane, Kolkata, India</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Bright Minds Coaching Center</p>
+    <p>Made with ❤️ for aspirants across India</p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🔐 Login Required</h2>
+        <p>Please enter your details to access quizzes</p>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginName">Full Name:</label>
+          <input type="text" id="loginName" name="name" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label for="loginPhone">Phone Number:</label>
+          <input type="tel" id="loginPhone" name="phone" required placeholder="Enter your phone number">
+        </div>
+        <button type="submit" class="login-btn">🚀 Start Quiz</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = null;
+
+    // Check if user is logged in on page load
+    function checkUserLogin() {
+      const savedUser = localStorage.getItem('quizUser');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        showUserInfo();
+      }
+    }
+
+    // Show user information
+    function showUserInfo() {
+      if (currentUser) {
+        // Add user info to the page (optional)
+        console.log('User logged in:', currentUser);
+      }
+    }
+
+    // Show login modal
+    function showLoginModal() {
+      document.getElementById('loginModal').style.display = 'block';
+    }
+
+    // Hide login modal
+    function hideLoginModal() {
+      document.getElementById('loginModal').style.display = 'none';
+    }
+
+    // Handle login form submission
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('loginName').value.trim();
+      const phone = document.getElementById('loginPhone').value.trim();
+      
+      if (!name || !phone) {
+        alert('Please enter both name and phone number');
+        return;
+      }
+
+      // Create user object
+      const user = {
+        id: Date.now().toString(),
+        name: name,
+        phone: phone,
+        registrationTime: new Date().toISOString()
+      };
+
+      // Save to localStorage
+      localStorage.setItem('quizUser', JSON.stringify(user));
+      currentUser = user;
+
+      // Register user on server
+      try {
+        await fetch('/api/register-user', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(user)
+        });
+      } catch (error) {
+        console.error('Failed to register user on server:', error);
+      }
+
+      hideLoginModal();
+      showUserInfo();
+      
+      // Navigate to the selected quiz
+      if (window.selectedQuizUrl) {
+        window.location.href = window.selectedQuizUrl;
+      }
+    });
+
+    // Handle quiz card clicks
+    function handleQuizClick(examName) {
+      if (!currentUser) {
+        // Store the quiz URL and show login modal
+        window.selectedQuizUrl = `/exam.html?exam=${encodeURIComponent(examName)}`;
+        showLoginModal();
+      } else {
+        // User is already logged in, go directly to quiz
+        window.location.href = `/exam.html?exam=${encodeURIComponent(examName)}`;
+      }
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById("menu");
+      menu.classList.toggle("show");
+    }
+
+    async function loadNotices() {
+        try {
+            const response = await fetch('/api/notices');
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
+            const notices = await response.json();
+            console.log('Notices:', notices);
+
+            const noticesList = document.getElementById('noticesList');
+            noticesList.innerHTML = '';
+
+            // Filter only active notices and sort by priority and date
+            const activeNotices = notices
+                .filter(notice => notice.active)
+                .sort((a, b) => {
+                    const priorityOrder = { 'high': 3, 'medium': 2, 'low': 1 };
+                    const priorityDiff = priorityOrder[b.priority] - priorityOrder[a.priority];
+                    if (priorityDiff !== 0) return priorityDiff;
+                    return new Date(b.date) - new Date(a.date);
+                });
+
+            if (activeNotices.length === 0) {
+                noticesList.innerHTML = '<li>No active notices at the moment.</li>';
+                return;
+            }
+
+            activeNotices.forEach(notice => {
+                const li = document.createElement('li');
+                const priorityIcon = {
+                    'high': '🔴',
+                    'medium': '🟡', 
+                    'low': '🟢'
+                };
+                li.innerHTML = `
+                    <strong>${priorityIcon[notice.priority]} ${notice.title}</strong> 
+                    <span style="color: #666; font-size: 0.9em;">(${new Date(notice.date).toLocaleDateString()})</span>
+                    <br>
+                    ${notice.content}
+                    ${notice.link ? `<a href="${notice.link}" target="_blank" style="color: #007bff; text-decoration: underline;">🔗 View Details</a>` : ''}
+                `;
+                noticesList.appendChild(li);
+            });
+        } catch (error) {
+            console.error('Error loading notices:', error);
+            document.getElementById('noticesList').innerHTML = '<li>Failed to load notices.</li>';
+        }
+    }
+
+    async function loadSubjects() {
+    try {
+        const response = await fetch('/api/quiz-subjects');
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const examFolders = await response.json();
+        console.log('Exam folders:', examFolders);
+
+        const quizGrid = document.querySelector('#quizzes .quiz-grid');
+
+        // Clear old dynamically added cards
+        quizGrid.innerHTML = '';
+
+        examFolders.forEach(exam => {
+            // Create a new quiz card for each exam folder
+            const quizCard = document.createElement('div');
+            quizCard.className = 'quiz-card';
+            quizCard.innerHTML = `
+                <div style="font-size: 1.1rem; margin-bottom: 8px;">📁 ${exam.examName}</div>
+                <div style="font-size: 0.9rem; opacity: 0.8;">${exam.subjectCount} subject${exam.subjectCount !== 1 ? 's' : ''}</div>
+            `;
+            quizCard.onclick = () => handleQuizClick(exam.examName);
+
+            // Append the card to the grid
+            quizGrid.appendChild(quizCard);
+        });
+
+    } catch (error) {
+        console.error('Error loading exam folders:', error);
+    }
+}
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('loginModal');
+      if (event.target === modal) {
+        hideLoginModal();
+      }
+    }
+
+    // Initialize
+    checkUserLogin();
+    loadSubjects();
+    loadNotices();
+
+
+
+
+
+
+
+
+
+
+
+  </script>
+</body>
+</html>

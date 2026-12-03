@@ -1,0 +1,52 @@
+{
+  "name": "Chemistry",
+  "examName": "SSC CGL Tier 1",
+  "module": "Chemistry",
+  "numberOfQuestions": 4,
+  "timeLimit": 1,
+  "correctAnswerPoints": 1,
+  "wrongAnswerPoints": 0.8,
+  "wrongAnswerThreshold": 2,
+  "questions": [
+    {
+      "question": "What is the chemical symbol for gold?",
+      "options": [
+        "Ag",
+        "right",
+        "Fe",
+        "Cu"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "What is the atomic number of carbon?",
+      "options": [
+        "4",
+        "right",
+        "8",
+        "12"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Which gas is known as the silent killer?",
+      "options": [
+        "Carbon dioxide",
+        "right",
+        "Nitrogen",
+        "Oxygen"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "ds",
+      "options": [
+        "right",
+        "sd",
+        "sd",
+        "sd"
+      ],
+      "correctAnswer": 0
+    }
+  ]
+}
