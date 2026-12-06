@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Bright Minds Coaching Center</title>
+  <meta name="description" content="Prepare for competitive exams with Bright Minds. Browse exam groups, take timed quizzes, and stay up to date with notices." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0; padding: 0; box-sizing: border-box;
@@ -331,51 +335,61 @@ nav ul {
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <nav>
-    <h1>Bright Minds</h1>
-    <div class="menu-toggle" onclick="toggleMenu()">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    <ul id="menu">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#notices">Notices</a></li>
-      <li><a href="#quizzes">Quizzes</a></li>
-      <!-- <li><a href="#courses">Courses</a></li> -->
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- Hero / Header -->
-  <header id="home">
-    <h2>Bright Minds Coaching Center</h2>
-    <p>Crack SSC, Banking, Railways & Government Exams with Expert Guidance</p>
-  </header>
-
-  <!-- Introduction -->
-  <section class="intro">
-    <h2 class="section-title">Welcome to Bright Minds</h2>
-    <p>
-      We are dedicated to helping aspirants prepare for competitive exams like SSC, Banking, Railways, UPSC, and more. Our expert faculty, structured courses, and real-time mock tests ensure that you’re always ahead of the competition.
-    </p>
-  </section>
-
-  <!-- Notice Board -->
-  <section id="notices">
-    <h2 class="section-title">📢 Notice Board</h2>
-    <div class="notice-board">
-      <ul id="noticesList">
-        <li>Loading notices...</li>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Bright Minds home">
+        <span class="brand-mark" aria-hidden="true">BM</span>
+        <span class="brand-copy"><strong>Bright Minds</strong><small>COACHING CENTRE</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="menu" aria-expanded="false" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#quizzes">Exams</a></li>
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-action" href="#quizzes">Explore exams <span aria-hidden="true">↗</span></a></li>
       </ul>
     </div>
-  </section>
+  </nav>
 
-  <!-- Quiz Sections -->
+  <header id="home" class="home-hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> BRIGHT MINDS EXAM PREPARATION</p>
+        <h1>Everything you need to prepare, <em>all in one place.</em></h1>
+        <p class="hero-description">Practice for SSC, Banking, Railways and more with focused timed quizzes and clear results.</p>
+        <div class="hero-actions">
+          <a class="hero-primary" href="#quizzes">Browse exams <span aria-hidden="true">→</span></a>
+          <a class="hero-secondary" href="#notices">Latest updates</a>
+        </div>
+        <label class="exam-search hero-search">
+          <span class="sr-only">Search exam groups</span>
+          <span class="search-mark" aria-hidden="true">⌕</span>
+          <input id="examSearch" type="search" placeholder="Search exams to start practicing" autocomplete="off">
+          <span class="search-hint" aria-hidden="true">Enter</span>
+        </label>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://testbook.com/assets/img/index/home-banner__illust.svg" alt="Illustration of students preparing for an exam" fetchpriority="high">
+      </figure>
+    </div>
+  </header>
+
+  <div class="benefit-strip" aria-label="Study tools">
+    <div class="benefit-inner">
+      <div class="benefit-item"><span class="benefit-index">01</span><span><strong>Choose your exam</strong><small>Find your preparation track</small></span></div>
+      <div class="benefit-item"><span class="benefit-index">02</span><span><strong>Practice on a timer</strong><small>Build exam-day confidence</small></span></div>
+      <div class="benefit-item"><span class="benefit-index">03</span><span><strong>Review your result</strong><small>Learn from every attempt</small></span></div>
+    </div>
+  </div>
+
   <section id="quizzes">
-    <h2 class="section-title">🎓Exams Section</h2>
-    <div class="quiz-grid">
+    <div class="section-heading exam-heading">
+      <div><p class="eyebrow">POPULAR EXAM CATEGORIES</p><h2 class="section-title">Find your exam</h2><p class="section-lede">Choose an exam group and jump into focused practice.</p></div>
+    </div>
+    <div class="quiz-grid" aria-live="polite">
       <!-- <a href="#" class="quiz-card">SSC General Awareness</a>
       <a href="#" class="quiz-card">Banking Quantitative Aptitude</a>
       <a href="#" class="quiz-card">Railway Reasoning</a>
@@ -384,6 +398,19 @@ nav ul {
       <a href="#" class="quiz-card">Mock Tests</a>
       <a href="#" class="quiz-card">UPSC GS Prelims</a>
       <a href="#" class="quiz-card">State PSC GK</a> -->
+    </div>
+    <p id="examEmpty" class="exam-empty" hidden>No exam groups match your search.</p>
+  </section>
+
+  <section id="notices">
+    <div class="section-heading compact-heading">
+      <div><p class="eyebrow">FROM BRIGHT MINDS</p><h2 class="section-title">Notices & updates</h2></div>
+      <span class="section-aside">Stay in the loop</span>
+    </div>
+    <div class="notice-board">
+      <ul id="noticesList">
+        <li>Loading notices...</li>
+      </ul>
     </div>
   </section>
 
@@ -417,11 +444,8 @@ nav ul {
 
   <!-- Contact -->
   <section id="contact">
-    <h2 class="section-title">📞 Contact Us</h2>
-    <p style="text-align: center; color: #555; font-size: 1rem;">
-      Have questions? Reach out to us!
-    </p>
-    <div style="text-align: center; margin-top: 20px;">
+    <div class="contact-heading"><p class="eyebrow">HERE TO HELP</p><h2 class="section-title">Let’s talk about your goals.</h2><p>Have a question? Reach out to the Bright Minds team.</p></div>
+    <div class="contact-details">
       <p><strong>Phone:</strong> +91-9876543210</p>
       <p><strong>Email:</strong> info@brightminds.com</p>
       <p><strong>Address:</strong> 123 Knowledge Lane, Kolkata, India</p>
@@ -438,7 +462,7 @@ nav ul {
   <div id="loginModal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>🔐 Login Required</h2>
+        <h2>Welcome to Bright Minds</h2>
         <p>Please enter your details to access quizzes</p>
       </div>
       <form id="loginForm">
@@ -450,7 +474,7 @@ nav ul {
           <label for="loginPhone">Phone Number:</label>
           <input type="tel" id="loginPhone" name="phone" required placeholder="Enter your phone number">
         </div>
-        <button type="submit" class="login-btn">🚀 Start Quiz</button>
+        <button type="submit" class="login-btn">Continue to your exam <span aria-hidden="true">→</span></button>
       </form>
     </div>
   </div>
@@ -545,7 +569,29 @@ nav ul {
 
     function toggleMenu() {
       const menu = document.getElementById("menu");
-      menu.classList.toggle("show");
+      const toggle = document.querySelector('.menu-toggle');
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      menu.classList.toggle('show', !expanded);
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      toggle.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+    }
+
+    function filterExams(query = '') {
+      const cards = [...document.querySelectorAll('#quizzes .quiz-card')];
+      const normalizedQuery = query.trim().toLocaleLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const matches = card.textContent.toLocaleLowerCase().includes(normalizedQuery);
+        card.hidden = !matches;
+        if (matches) visibleCount++;
+      });
+
+      const emptyState = document.getElementById('examEmpty');
+      emptyState.textContent = cards.length === 0
+        ? 'No exam groups are available yet.'
+        : 'No exam groups match your search.';
+      emptyState.hidden = visibleCount > 0;
     }
 
     async function loadNotices() {
@@ -616,23 +662,34 @@ nav ul {
         quizGrid.innerHTML = '';
 
         examFolders.forEach(exam => {
-            // Create a new quiz card for each exam folder
-            const quizCard = document.createElement('div');
+          const quizCard = document.createElement('button');
             quizCard.className = 'quiz-card';
-            quizCard.innerHTML = `
-                <div style="font-size: 1.1rem; margin-bottom: 8px;">📁 ${exam.examName}</div>
-                <div style="font-size: 0.9rem; opacity: 0.8;">${exam.subjectCount} subject${exam.subjectCount !== 1 ? 's' : ''}</div>
-            `;
-            quizCard.onclick = () => handleQuizClick(exam.examName);
+          quizCard.type = 'button';
+          const examTitle = document.createElement('span');
+          examTitle.className = 'quiz-card-title';
+          examTitle.textContent = exam.examName;
+          const examMeta = document.createElement('span');
+          examMeta.className = 'quiz-card-meta';
+          examMeta.textContent = `${exam.subjectCount} subject${exam.subjectCount !== 1 ? 's' : ''} available`;
+          quizCard.append(examTitle, examMeta);
+          quizCard.addEventListener('click', () => handleQuizClick(exam.examName));
 
             // Append the card to the grid
             quizGrid.appendChild(quizCard);
         });
+          filterExams(document.getElementById('examSearch').value);
 
     } catch (error) {
         console.error('Error loading exam folders:', error);
+          const emptyState = document.getElementById('examEmpty');
+          emptyState.textContent = 'Exam groups could not be loaded. Please try again later.';
+          emptyState.hidden = false;
     }
 }
+
+        document.getElementById('examSearch').addEventListener('input', event => {
+          filterExams(event.target.value);
+        });
 
     // Close modal when clicking outside
     window.onclick = function(event) {

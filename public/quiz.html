@@ -70,7 +70,7 @@
             align-items: center;
             justify-content: center;
             padding: 0;
-            color: #155f63;
+            color: #303b9d;
             background: rgba(255,255,255,.94);
             border: 1px solid rgba(255,255,255,.55);
             border-radius: 8px;
@@ -105,6 +105,33 @@
             color: #666;
             margin-bottom: 30px;
         }
+
+        .quiz-instructions {
+            max-width: 680px;
+            margin: 24px auto 0;
+            padding: 22px 24px;
+            background: #f5f6fb;
+            border: 1px solid #e4e8f1;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .quiz-instructions[hidden] { display: none; }
+        .quiz-instructions h3 { margin-bottom: 16px; color: #1b2944; font-size: 1.2rem; }
+
+        .scoring-info {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .scoring-rule { padding: 5px 14px; border-right: 1px solid #dfe3ef; }
+        .scoring-rule:first-child { padding-left: 0; }
+        .scoring-rule:last-child { padding-right: 0; border-right: 0; }
+        .scoring-label { display: block; margin-bottom: 5px; color: #6a748b; font-size: .76rem; font-weight: 700; }
+        .scoring-rule strong { color: #1b2944; font-size: .92rem; }
+        .instruction-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+        .instruction-actions .nav-btn,
+        .instruction-actions .start-btn { min-height: 44px; margin: 0; padding: 10px 18px; font-size: .9rem; }
 
         .form-group {
             margin-bottom: 25px;
@@ -472,7 +499,7 @@
             cursor: pointer;
         }
 
-        .question-navigation-toggle:hover { color: #126563; }
+        .question-navigation-toggle:hover { color: #4553c7; }
 
         .question-navigation-count {
             margin-left: 8px;
@@ -526,7 +553,7 @@
         }
 
         .question-legend-dot.answered { background: #58a889; }
-        .question-legend-dot.current { background: #167c79; }
+        .question-legend-dot.current { background: #4553c7; }
 
         .question-navigation {
             display: grid;
@@ -558,14 +585,14 @@
 
         .question-jump.current {
             color: #fff;
-            background: #167c79;
-            border-color: #167c79;
-            box-shadow: 0 0 0 3px rgba(22, 124, 121, .16);
+            background: #4553c7;
+            border-color: #4553c7;
+            box-shadow: 0 0 0 3px rgba(69, 83, 199, .16);
         }
 
         .question-jump:hover:not(.current) {
-            border-color: #8ebeb3;
-            background: #edf6f3;
+            border-color: #b6bced;
+            background: #f1f2ff;
         }
 
         .navigation {
@@ -635,16 +662,6 @@
             border: 1px solid #f5c6cb;
         }
 
-        .time-warning {
-            background: #fff3cd;
-            color: #856404;
-            border: 1px solid #ffeaa7;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-
         .loading {
             text-align: center;
             padding: 50px;
@@ -706,21 +723,21 @@
 
             .quiz-home-button { top: 6px; left: 8px; width: 42px; min-height: 42px; font-size: 1.2rem; }
             
-            .scoring-info {
-                padding: 10px !important;
-            }
-            
-            .scoring-info > div {
-                flex-direction: column !important;
-                gap: 10px;
-            }
+            .quiz-instructions { padding: 18px; }
+            .scoring-info { grid-template-columns: 1fr; }
+            .scoring-rule,
+            .scoring-rule:first-child,
+            .scoring-rule:last-child { padding: 10px 0; border-right: 0; border-bottom: 1px solid #dfe3ef; }
+            .scoring-rule:last-child { border-bottom: 0; }
+            .instruction-actions { flex-direction: column-reverse; }
+            .instruction-actions button { width: 100%; }
         }
     </style>
     <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
     <div class="container">
-            <div class="timer" id="timer">Time: --:--</div>
+            <div class="timer" id="timer" style="display: none;">Time: --:--</div>
             <a class="quiz-home-button" href="/" aria-label="Return to home" title="Home">⌂</a>
 
         <div class="content">
@@ -730,7 +747,7 @@
             <div id="welcomeScreen" class="welcome-screen">
                 <h2>Welcome to the Quiz!</h2>
                 <p id="welcomeMessage">Please select a subject to begin the quiz.</p>
-                <div id="userInfo" style="background: #e3f2fd; border: 2px solid #004aad; border-radius: 10px; padding: 15px; margin-bottom: 20px; text-align: center;">
+                <div id="userInfo" style="background: #eff0ff; border: 1px solid #d6d8fa; border-radius: 8px; padding: 15px; margin-bottom: 20px; text-align: center;">
                     <h3>👤 User Information</h3>
                     <p id="userName">Loading...</p>
                     <p id="userPhone">Loading...</p>
@@ -742,8 +759,29 @@
                             <option value="">Choose a subject...</option>
                         </select>
                     </div>
-                    <button type="submit" class="start-btn">🚀 Start Quiz</button>
+                    <button type="submit" class="start-btn">Review quiz rules</button>
                 </form>
+                <section id="quizInstructions" class="quiz-instructions" aria-labelledby="rulesHeading" hidden>
+                    <h3 id="rulesHeading">Before you begin</h3>
+                    <div class="scoring-info">
+                        <div class="scoring-rule">
+                            <span class="scoring-label">Correct answer</span>
+                            <strong>+<span id="correctPoints">1</span> point</strong>
+                        </div>
+                        <div class="scoring-rule">
+                            <span class="scoring-label">Wrong-answer penalty</span>
+                            <strong>Every <span id="wrongThreshold">1</span> wrong deducts <span id="wrongPoints">0</span> point(s)</strong>
+                        </div>
+                        <div class="scoring-rule">
+                            <span class="scoring-label">Time limit</span>
+                            <strong><span id="timeLimitDisplay">30</span> minutes</strong>
+                        </div>
+                    </div>
+                    <div class="instruction-actions">
+                        <button type="button" class="nav-btn" id="changeSubjectBtn">Change subject</button>
+                        <button type="button" class="start-btn" id="beginQuizBtn">Begin quiz</button>
+                    </div>
+                </section>
             </div>
 
             <!-- Loading Screen -->
@@ -754,20 +792,6 @@
 
             <!-- Quiz Screen -->
             <div id="quizScreen" class="quiz-screen">
-                <div class="scoring-info" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 2px solid #e9ecef;">
-                    <div style="display: flex; justify-content: space-around; align-items: center;">
-                        <div>
-                            <strong>✅ Correct Answer:</strong> +<span id="correctPoints">1</span> point
-                        </div>
-                        <div>
-                            <strong>❌ Wrong-answer rule:</strong> Every <span id="wrongThreshold">1</span> wrong deducts <span id="wrongPoints">0</span> point(s)
-                        </div>
-                        <div>
-                            <strong>⏱️ Time Limit:</strong> <span id="timeLimitDisplay">30</span> minutes
-                        </div>
-                    </div>
-                </div>
-                
                 <div class="progress-bar">
                     <div class="progress-fill" id="progressFill"></div>
                 </div>
@@ -984,6 +1008,8 @@
         // Welcome form submission
         document.getElementById('welcomeForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const welcomeForm = e.currentTarget;
+            const reviewButton = welcomeForm.querySelector('button[type="submit"]');
             
             selectedSubject = document.getElementById('subjectSelect').value;
             
@@ -992,23 +1018,40 @@
                 return;
             }
 
-            // Show loading screen
+            reviewButton.disabled = true;
             document.getElementById('welcomeScreen').style.display = 'none';
             document.getElementById('loadingScreen').style.display = 'block';
 
             try {
                 await loadQuizConfig(selectedSubject);
-                startQuiz();
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('welcomeScreen').style.display = 'block';
+                reviewButton.disabled = false;
+                welcomeForm.hidden = true;
+                document.getElementById('welcomeMessage').textContent = 'Review the scoring rules before you begin.';
+                document.getElementById('quizInstructions').hidden = false;
+                document.getElementById('changeSubjectBtn').hidden = isDirectSubjectQuiz;
             } catch (error) {
                 document.getElementById('loadingScreen').style.display = 'none';
                 document.getElementById('welcomeScreen').style.display = 'block';
+                reviewButton.disabled = false;
             }
         });
+
+        document.getElementById('changeSubjectBtn').addEventListener('click', () => {
+            document.getElementById('quizInstructions').hidden = true;
+            document.getElementById('welcomeForm').hidden = false;
+            document.getElementById('welcomeMessage').textContent = 'Please select a subject to begin the quiz.';
+        });
+
+        document.getElementById('beginQuizBtn').addEventListener('click', startQuiz);
 
         // Start quiz
         function startQuiz() {
             document.getElementById('loadingScreen').style.display = 'none';
             document.getElementById('quizScreen').style.display = 'block';
+            document.getElementById('timer').style.display = 'block';
+            document.getElementById('welcomeScreen').style.display = 'none';
             
             startTime = new Date();
             startTimer();
@@ -1028,31 +1071,11 @@
                 const seconds = timeLeft % 60;
                 document.getElementById('timer').textContent = `Time: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
 
-                // Show warning when time is running low
-                if (timeLeft <= 300 && timeLeft > 0) { // 5 minutes warning
-                    showTimeWarning(timeLeft);
-                }
-
                 if (timeLeft <= 0) {
                     clearInterval(timerInterval);
                     submitQuiz();
                 }
             }, 1000);
-        }
-
-        // Show time warning
-        function showTimeWarning(timeLeft) {
-            const minutes = Math.floor(timeLeft / 60);
-            const seconds = timeLeft % 60;
-            
-            const warningDiv = document.createElement('div');
-            warningDiv.className = 'time-warning';
-            warningDiv.textContent = `⚠️ Time is running out! ${minutes}:${seconds.toString().padStart(2, '0')} remaining`;
-            
-            const messageDiv = document.getElementById('message');
-            if (!messageDiv.querySelector('.time-warning')) {
-                messageDiv.appendChild(warningDiv);
-            }
         }
 
         // Render current question
@@ -1207,6 +1230,7 @@
 
         // Show submit screen
         function showSubmitScreen(studentNumber, scoringResult) {
+            document.getElementById('timer').style.display = 'none';
             document.getElementById('quizScreen').style.display = 'none';
             document.getElementById('submitScreen').style.display = 'block';
             
