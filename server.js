@@ -9,7 +9,7 @@ const { calculateQuizScore } = require('./scoring');
 const { createHash, randomBytes, timingSafeEqual } = require('crypto');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 7000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin';
 const ADMIN_SESSION_COOKIE = 'admin_session';
 const ADMIN_SESSION_TTL_MS = 8 * 60 * 60 * 1000;
@@ -873,9 +873,11 @@ app.get('/api/quiz-config/:filename', async (req, res) => {
         const data = await fs.readFile(filepath, 'utf8');
         const subject = JSON.parse(data);
         
-        // Shuffle questions and take only the required number
-        const shuffledQuestions = subject.questions.sort(() => Math.random() - 0.5);
-        const selectedQuestions = shuffledQuestions.slice(0, subject.numberOfQuestions);
+        // Keep each shuffled question paired with its source index for scoring.
+        const selectedQuestions = subject.questions
+            .map((question, index) => ({ question, index }))
+            .sort(() => Math.random() - 0.5)
+            .slice(0, subject.numberOfQuestions);
         
         res.json({
             subjectName: subject.name,
@@ -884,7 +886,8 @@ app.get('/api/quiz-config/:filename', async (req, res) => {
             correctAnswerPoints: subject.correctAnswerPoints || 1,
             wrongAnswerPoints: subject.wrongAnswerPoints || 0,
             wrongAnswerThreshold: subject.wrongAnswerThreshold || 1,
-            questions: selectedQuestions
+            questions: selectedQuestions.map(({ question }) => question),
+            questionIndices: selectedQuestions.map(({ index }) => index)
         });
     } catch (error) {
         console.error('Error reading subject file:', error);
@@ -954,7 +957,7 @@ app.get('/api/users', async (req, res) => {
 
 app.post('/api/submit-quiz', async (req, res) => {
     try {
-        const { studentName, answers, timeTaken, subjectFilename } = req.body;
+        const { studentName, answers, timeTaken, subjectFilename, questionIndices } = req.body;
         
         // Read existing submissions
         const submissionsData = await fs.readFile(SUBMISSIONS_FILE, 'utf8');
@@ -973,7 +976,19 @@ app.post('/api/submit-quiz', async (req, res) => {
             const data = await fs.readFile(filepath, 'utf8');
             const subject = JSON.parse(data);
             subjectName = subject.name;
-            score = calculateQuizScore(subject.questions, answers, subject);
+            const validQuestionIndices = Array.isArray(questionIndices)
+                && Array.isArray(answers)
+                && questionIndices.length === answers.length
+                && questionIndices.every((index, position) =>
+                    Number.isInteger(index)
+                    && index >= 0
+                    && index < subject.questions.length
+                    && questionIndices.indexOf(index) === position
+                );
+            const questionsForScoring = validQuestionIndices
+                ? questionIndices.map(index => subject.questions[index])
+                : subject.questions;
+            score = calculateQuizScore(questionsForScoring, answers, subject);
         } catch (error) {
             console.error('Error reading subject file:', error);
         }
@@ -985,6 +1000,7 @@ app.post('/api/submit-quiz', async (req, res) => {
             subjectName,
             subjectFilename,
             answers,
+            questionIndices,
             timeTaken,
             attemptedCount: score.attemptedCount,
             correctCount: score.correctCount,

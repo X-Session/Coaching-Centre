@@ -45,6 +45,22 @@ assert.equal(mixedAnswers.wrongCount, 2);
 assert.equal(mixedAnswers.attemptedCount, 3);
 assert.equal(mixedAnswers.totalScore, 2);
 
+const keyedQuestions = [
+    { correctAnswer: 1 },
+    { correctAnswer: 1 },
+    { correctAnswer: 1 },
+    { correctAnswer: 0 }
+];
+const shuffledQuestions = [keyedQuestions[2], keyedQuestions[0], keyedQuestions[3], keyedQuestions[1]];
+const shuffledCorrectAnswers = calculateQuizScore(shuffledQuestions, [1, 1, 0, 1], {
+    correctAnswerPoints: 1,
+    wrongAnswerPoints: 0.8,
+    wrongAnswerThreshold: 2
+});
+assert.equal(shuffledCorrectAnswers.correctCount, 4);
+assert.equal(shuffledCorrectAnswers.wrongCount, 0);
+assert.equal(shuffledCorrectAnswers.totalScore, 4);
+
 const legacySettings = calculateQuizScore(questions, [1, 1], {
     correctAnswerPoints: 1,
     wrongAnswerPoints: 1

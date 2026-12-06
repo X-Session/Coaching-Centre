@@ -265,5 +265,59 @@
     "totalScore": 1.2,
     "maxPossibleScore": 4,
     "submittedAt": "2026-12-03T14:59:36.272Z"
+  },
+  {
+    "studentNumber": 17,
+    "studentName": "souvik",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "questionIndices": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "timeTaken": 0,
+    "attemptedCount": 4,
+    "correctCount": 4,
+    "wrongCount": 0,
+    "penaltyCount": 0,
+    "penaltyPointsDeducted": 0,
+    "totalScore": 4,
+    "maxPossibleScore": 4,
+    "submittedAt": "2026-12-06T06:05:16.941Z"
+  },
+  {
+    "studentNumber": 18,
+    "studentName": "souvik",
+    "subjectName": "Chemistry",
+    "subjectFilename": "SSC%20CGL%20Tier%201%2Fchemistry.json",
+    "answers": [
+      0,
+      3,
+      3,
+      3
+    ],
+    "questionIndices": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "timeTaken": 0,
+    "attemptedCount": 4,
+    "correctCount": 1,
+    "wrongCount": 3,
+    "penaltyCount": 1,
+    "penaltyPointsDeducted": 0.8,
+    "totalScore": 0.19999999999999996,
+    "maxPossibleScore": 4,
+    "submittedAt": "2026-12-06T06:05:36.572Z"
   }
 ]
